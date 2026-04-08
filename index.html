@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    text-align: center;
+    padding-top: 100px;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    width: 300px;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    padding: 10px;
+    width: 100%;
+    background: #007BFF;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+</style>
+</head>
+
+<body>
+
+<div id="start" class="box">
+    <h3>🎁 تهانينا! لديك فرصة للحصول على هدية</h3>
+    <button onclick="showForm()">الدخول مع هدية</button>
+    
+    <button onclick="safe()">الدخول بدون هدية</button>
+</div>
+
+<div id="form" class="box" style="display:none;">
+    <h3>تسجيل الدخول</h3>
+    <input type="text" placeholder="الاسم" id="name">
+    <input type="email" placeholder="الإيميل" id="email">
+    <button onclick="submitForm()">تسجيل</button>
+</div>
+
+<div id="result" class="box" style="display:none;"></div>
+
+<script>
+function showForm() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("form").style.display = "block";
+}
+
+function safe() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML =
+        "<h3>✅ أحسنت!</h3><p>اختيارك يدل على وعيك بالأمن السيبراني 👏</p>";
+}
+
+function submitForm() {
+    document.getElementById("form").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML =
+        "<h3>⚠️ تنبيه!</h3><p>هذه تجربة تصيد وهمي. لا تدخل بياناتك في مواقع غير موثوقة.</p>";
+}
+</script>
+
+</body>
+</html>
